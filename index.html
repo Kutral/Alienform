@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Galactic Registry - Alien Arrival Registration</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect" />
+    <link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Space+Grotesk:wght@400;500;700&amp;family=Orbitron:wght@400;700" onload="this.rel='stylesheet'" rel="stylesheet" />
+ 
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00f6ff",
+                        "accent": "#ff00e5",
+                        "background-dark": "#0a0a14",
+                        "surface-dark": "#101020",
+                    },
+                    fontFamily: {
+                        "display": ["Orbitron", "sans-serif"],
+                        "body": ["Space Grotesk", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "full": "9999px"
+                    },
+                    animation: {
+                        'glow': 'glow 4s ease-in-out infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'bg-pan': 'bg-pan 15s linear infinite',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%, 100%': { boxShadow: '0 0 5px #00f6ff, 0 0 10px #00f6ff, 0 0 15px #00f6ff' },
+                            '50%': { boxShadow: '0 0 20px #00f6ff, 0 0 30px #00f6ff, 0 0 40px #00f6ff' },
+                        },
+                        float: {
+                            '0%': { transform: 'translatey(0px)' },
+                            '50%': { transform: 'translatey(-10px)' },
+                            '100%': { transform: 'translatey(0px)' },
+                        },
+                        'bg-pan': {
+                            '0%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
+                            '100%': { backgroundPosition: '0% 50%' },
+                        },
+                    },
+                    boxShadow: {
+                        'glow-sm': '0 0 8px rgba(0, 246, 255, 0.4), 0 0 20px rgba(0, 246, 255, 0.3)',
+                        'glow-md': '0 0 15px rgba(0, 246, 255, 0.5), 0 0 35px rgba(0, 246, 255, 0.4)',
+                        'glow-lg': '0 0 25px rgba(0, 246, 255, 0.6), 0 0 50px rgba(0, 246, 255, 0.5)',
+                        'glow-accent': '0 0 8px rgba(255, 0, 229, 0.5), 0 0 20px rgba(255, 0, 229, 0.4)',
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background-dark font-body text-neutral-300 background-animated">
+    <div class="flex flex-col min-h-screen">
+        <header class="w-full border-b border-primary/20 backdrop-blur-sm bg-background-dark/50 fixed top-0 z-50">
+            <div class="container mx-auto flex items-center justify-between p-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 ufo-icon">
+                        <img src="space.png" alt="Galactic Registry Logo" class="w-full h-full">
+                    </div>
+                    <h1 class="text-2xl font-bold text-white font-display tracking-widest">GALACTIC REGISTRY</h1>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a class="text-sm font-medium hover:text-primary transition-colors duration-300" href="#">Interstellar Comms</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors duration-300" href="#">Star Maps</a>
+                    <a class="text-sm font-medium hover:text-primary transition-colors duration-300" href="#">Earth Protocol</a>
+                </nav>
+                <button class="bg-primary/10 text-primary border border-primary/50 font-bold py-2 px-6 rounded-lg text-sm hover:bg-primary/20 hover:shadow-glow-sm transition-all duration-300">
+                    Connect Wallet
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-grow flex items-center justify-center pt-24 pb-12 px-4">
+            <!-- Form Container -->
+            <div id="form-container" class="w-full max-w-3xl mx-auto holographic-border p-8 rounded-xl">
+                <div class="text-center mb-10">
+                    <h2 class="text-4xl font-bold text-white font-display animate-glow">Alien Arrival Registration</h2>
+                    <p class="text-neutral-400 mt-3">Welcome, Traveler. Your presence has been noted. Please authenticate your identity to proceed.</p>
+                </div>
+                <form id="registration-form" class="space-y-6" novalidate>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-primary/80" for="planet-name">Origin Planet Designation</label>
+                            <input class="form-input w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="planet-name" placeholder="e.g., Kepler-186f" type="text" />
+                            <p class="text-xs text-neutral-500">Must contain at least one vowel and one digit.</p>
+                            <div id="planet-name-error" class="error-message hidden"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-primary/80" for="antenna-count">Antennae Calibration (Even)</label>
+                            <input class="form-input w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="antenna-count" placeholder="e.g., 4" step="2" type="number" />
+                            <p class="text-xs text-neutral-500">Input must be an even number.</p>
+                            <div id="antenna-count-error" class="error-message hidden"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-primary/80" for="alien-id">Universal Species ID</label>
+                        <input class="form-input w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="alien-id" placeholder="ZOR-XY_9999@UFO" type="text" />
+                        <p class="text-xs text-neutral-500">Format required: ZOR-XY_9999@UFO</p>
+                        <div id="alien-id-error" class="error-message hidden"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-primary/80" for="human-phrase">Favored Human Transmission</label>
+                        <input class="form-input w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="human-phrase" placeholder="e.g., Take me to your leader 👽" type="text" />
+                        <p class="text-xs text-neutral-500">Must contain at least one emoji or punctuation.</p>
+                        <div id="human-phrase-error" class="error-message hidden"></div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-primary/80" for="purpose">Visit Directive</label>
+                            <select class="form-select w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="purpose">
+                                <option>Select Directive...</option>
+                                <option>Exploration & Research</option>
+                                <option>Diplomatic & Cultural Exchange</option>
+                                <option>Resource Scouting</option>
+                                <option>Seeking Refuge</option>
+                            </select>
+                            <div id="purpose-error" class="error-message hidden"></div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-medium text-primary/80" for="spaceship-type">Vessel Classification</label>
+                            <input class="form-input w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="spaceship-type" placeholder="e.g., Nebula Cruiser MK IV" type="text" />
+                            <div id="spaceship-type-error" class="error-message hidden"></div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-sm font-medium text-primary/80" for="landing-date">Earth Arrival Timestamp</label>
+                        <input class="form-input w-full bg-surface-dark/50 border-primary/30 text-neutral-200 rounded-lg p-3" id="landing-date" type="date" />
+                        <p class="text-xs text-neutral-500">Future date required.</p>
+                        <div id="landing-date-error" class="error-message hidden"></div>
+                    </div>
+                    <div class="flex items-start">
+                        <input class="form-checkbox h-5 w-5 rounded border-primary/50 text-primary bg-surface-dark/50" id="declaration" type="checkbox" />
+                        <label class="ml-3 text-sm text-neutral-300" for="declaration">
+                            I solemnly swear to uphold the Galactic Codex and respect the primitive, yet charming, laws of this planet.
+                        </label>
+                    </div>
+                    <div id="declaration-error" class="error-message hidden"></div>
+                    <div class="pt-4">
+                        <button class="w-full bg-gradient-to-r from-primary to-accent text-black font-bold py-4 px-4 rounded-lg hover:shadow-glow-lg transition-all duration-300 transform hover:scale-105 font-display text-lg tracking-wider" type="submit">
+                            Transmit & Register Arrival
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Thank You Message Container -->
+            <div id="thank-you-message" class="w-full max-w-3xl mx-auto holographic-border p-12 rounded-xl text-center hidden">
+                <div class="w-24 h-24 ufo-icon mx-auto mb-6">
+                    <img src="space.png" alt="Galactic Registry Logo" class="w-full h-full">
+                </div>
+                <h2 class="text-4xl font-bold text-white font-display animate-glow mb-4">Transmission Received!</h2>
+                <p class="text-neutral-300 text-lg mb-2">Welcome to Earth, Traveler.</p>
+                <p class="text-neutral-400">Your registration has been successfully filed with the Terran Alliance. We anticipate your scheduled arrival and wish you a pleasant journey through our solar system.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
+

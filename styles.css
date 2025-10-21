@@ -1,0 +1,66 @@
+/* Note: Most styling is handled by Tailwind CSS utility classes in the HTML file. 
+   This file contains custom styles that are more complex than utility classes can handle. */
+
+.form-input,
+.form-select,
+.form-checkbox {
+    --tw-ring-color: transparent !important;
+    border-color: #00f6ff80;
+    transition: all 0.3s ease-in-out;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-checkbox:focus {
+    border-color: #00f6ff;
+    box-shadow: 0 0 15px rgba(0, 246, 255, 0.5);
+    background-color: rgba(16, 16, 32, 0.7);
+}
+
+.holographic-border {
+    border: 2px solid;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(to bottom right, #00f6ff, #ff00e5);
+    position: relative;
+    background: linear-gradient(145deg, rgba(16, 16, 32, 0.8), rgba(26, 26, 48, 0.8));
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.holographic-border::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    margin: -2px;
+    border-radius: inherit;
+    background: linear-gradient(to bottom right, #00f6ff, #ff00e5);
+    filter: blur(10px);
+    opacity: 0.5;
+}
+
+.background-animated {
+    background: linear-gradient(45deg, #0a0a14, #101020, #0a0a14, #1a0a1a);
+    background-size: 400% 400%;
+    /* The 'bg-pan' animation is defined in the tailwind.config in the HTML */
+    animation: bg-pan 15s linear infinite;
+}
+
+.ufo-icon {
+    /* The 'float' animation is defined in the tailwind.config in the HTML */
+    animation: float 6s ease-in-out infinite;
+}
+
+.error-message {
+    color: #ff5555;
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+}
+
+.input-error {
+    border-color: #ff5555 !important;
+    box-shadow: 0 0 15px rgba(255, 85, 85, 0.5);
+}
